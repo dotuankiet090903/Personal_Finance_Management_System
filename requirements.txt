@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+SQLAlchemy
+python-multipart
+pydantic
+pydantic-settings
+python-jose
+passlib[bcrypt]
+python-dotenv
+Pillow
+pytesseract
+ollama
+apscheduler
+requests

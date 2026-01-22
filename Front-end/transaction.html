@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions - Money Saver</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/air-datepicker@3.4.0/air-datepicker.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/air-datepicker@3.4.0/air-datepicker.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slideDown {
+            animation: slideDown 0.3s ease-out forwards;
+        }
+
+        /* Air Datepicker Customization */
+        .air-datepicker {
+            font-family: 'Inter', sans-serif;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            --adp-accent-color: #10b981;
+            --adp-background-color-hover: #ecfdf5;
+            --adp-background-color-active: #10b981;
+            --adp-color-current-date: #10b981;
+        }
+
+        .air-datepicker-nav--action:hover {
+            background-color: #ecfdf5;
+            color: #10b981;
+        }
+
+        .air-datepicker-body--day-name {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .air-datepicker-cell.-selected- {
+            background: #10b981;
+            color: white;
+        }
+
+        .air-datepicker-cell.-selected-.-current- {
+            color: white;
+            background: #10b981;
+        }
+
+        .air-datepicker-cell.-focus- {
+            background: #ecfdf5;
+        }
+
+        .air-datepicker-cell.-current- {
+            color: inherit !important;
+            font-weight: normal !important;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-600">
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 mb-2">
+        <div class="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="overview.html" class="flex items-center gap-2.5 group">
+                <div
+                    class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:bg-emerald-600 transition-colors">
+                    m
+                </div>
+                <span class="text-lg font-bold text-slate-800 tracking-tight">Money Saver</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="overview.html"
+                    class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-800 hover:bg-slate-50 rounded-lg transition-colors">Overview</a>
+                <a href="transaction.html"
+                    class="px-4 py-2 text-sm font-medium text-emerald-600 bg-emerald-50 rounded-lg transition-colors">Transactions</a>
+            </div>
+
+            <!-- User Profile -->
+            <div class="flex items-center gap-4">
+                <div class="relative" id="userMenuContainer">
+                    <button id="userMenuButton"
+                        class="flex items-center gap-3 pl-4 border-l border-slate-200 transition-colors p-1">
+                        <img id="navAvatar"
+                            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjhGQUZDIi8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjE4IiBmaWxsPSIjQ0JENUUxIi8+CjxwYXRoIGQ9Ik0yMCA4MEMyMCA2NSAzMiA1NSA1MCA1NUM2OCA1NSA4MCA2NSA4MCA4MFYxMDBIMjBWODBaIiBmaWxsPSIjQ0JENUUxIi8+Cjwvc3ZnPg=="
+                            alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-200">
+                        <div class="text-right hidden sm:block">
+                            <div id="navUserName" class="text-sm font-medium text-slate-700">Anonymous User</div>
+                        </div>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div id="userDropdown"
+                        class="absolute left-0 top-full mt-2 w-48 bg-white rounded-xl shadow-lg border border-slate-100 py-1 hidden z-50">
+                        <a href="settings.html" id="settingsBtn"
+                            class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                            Settings
+                        </a>
+                        <a href="#" id="logoutBtn"
+                            class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-rose-600 transition-colors">
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-[1400px] mx-auto p-6">
+        <!-- Top Bar -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+            <div class="flex gap-3">
+
+                <button id="btnOpenTransactionModal"
+                    class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-sm transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Add transaction
+                </button>
+                <button id="btnScanReceipt"
+                    class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 shadow-sm transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <!-- Hidden File Input -->
+                <input type="file" id="receiptFileInput" accept="image/*" class="hidden">
+            </div>
+
+            <div class="flex items-center bg-white rounded-lg border border-slate-200 shadow-sm">
+                <button id="btnPrevDate"
+                    class="p-2.5 hover:bg-slate-50 text-slate-400 border-r border-slate-200 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <div class="relative group">
+                    <input type="text" id="dateRangeInput"
+                        class="pr-[1.5rem] py-2.5 text-sm font-medium text-slate-700 text-center border-none focus:outline-none w-[250px] cursor-pointer hover:bg-slate-50 transition-colors bg-transparent"
+                        readonly value="Nov 01, 2025 – Nov 30, 2025">
+                    <div
+                        class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-hover:text-emerald-500 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+                <button id="btnNextDate"
+                    class="p-2.5 hover:bg-slate-50 text-slate-400 border-l border-slate-200 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            <div class="bg-white p-5 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] border border-slate-100">
+                <div class="text-sm text-slate-500 font-semibold">Current Wallet Balance</div>
+                <div id="summaryWalletBalance" class="text-2xl font-bold text-emerald-500 mt-2">+1.00 USD</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] border border-slate-100">
+                <div class="text-sm text-slate-500 font-semibold">Total Period Change</div>
+                <div id="summaryPeriodChange" class="text-2xl font-bold text-emerald-500 mt-2">USD</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] border border-slate-100">
+                <div class="text-sm text-slate-500 font-semibold">Total Period Expenses</div>
+                <div id="summaryPeriodExpense" class="text-2xl font-bold text-rose-500 mt-2">-1.00 USD</div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] border border-slate-100">
+                <div class="text-sm text-slate-500 font-semibold">Total Period Income</div>
+                <div id="summaryPeriodIncome" class="text-2xl font-bold text-emerald-500 mt-2">+2.00 USD</div>
+            </div>
+        </div>
+
+        <div id="recurringSection"
+            class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] border border-emerald-200 mb-6 hidden">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 20 20"
+                                fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-700 text-lg">Active Recurring Transactions</h3>
+                            <p class="text-xs text-slate-500">Scheduled to run automatically today</p>
+                        </div>
+                    </div>
+                    <span id="recurringCount"
+                        class="px-3 py-1 bg-emerald-500 text-white text-sm font-semibold rounded-full">0</span>
+                </div>
+                <div id="recurringTransactionsList" class="space-y-3">
+                    <!-- Recurring templates will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="bg-white rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] border border-slate-100">
+            <div class="p-6">
+                <h3 class="font-bold text-slate-700 text-lg mb-4">Transactions</h3>
+                <!-- Transaction List Container -->
+                <div id="transactionsList" class="space-y-4">
+                    <!-- Transactions will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div id="transactionModal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-900/20 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Content -->
+        <div class="absolute left-0 right-0 top-[88px] px-6 max-w-[1400px] mx-auto">
+            <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-5 animate-slideDown relative">
+                <!-- Close X Button -->
+                <button id="btnCloseModalX"
+                    class="absolute -top-3 -right-3 bg-slate-400 hover:bg-slate-500 text-white rounded-full p-1 shadow-md transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
+
+                <div class="flex flex-col gap-5">
+                    <!-- Row 1: Inputs -->
+                    <div class="flex flex-col lg:flex-row gap-4 items-start">
+                        <!-- Category -->
+                        <div class="w-full lg:w-[22%] relative">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Category</label>
+                            <button id="btnCategorySelect"
+                                class="w-full text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-lg p-2 flex items-center gap-2 transition-all group h-[42px]">
+                                <div
+                                    class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20"
+                                        fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-slate-600 text-sm font-medium truncate flex-1">Select
+                                    category...</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400"
+                                    viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+
+                            <!-- Category Dropdown -->
+                            <div id="categoryDropdown"
+                                class="absolute top-full left-0 w-64 bg-white rounded-xl shadow-xl border border-slate-100 mt-2 z-20 hidden">
+                                <div class="p-2 border-b border-slate-100 flex gap-1">
+                                    <button id="btnCatTypeExpense"
+                                        class="flex-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-rose-50 text-rose-600 transition-colors">Expenses</button>
+                                    <button id="btnCatTypeIncome"
+                                        class="flex-1 px-3 py-1.5 text-xs font-medium rounded-lg text-slate-500 hover:bg-slate-50 transition-colors">Income</button>
+                                </div>
+                                <div id="categoryList" class="max-h-64 overflow-y-auto p-2 space-y-1">
+                                    <!-- Categories will be loaded here dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="w-full lg:w-[15%]">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Date</label>
+                            <input readonly type="text" id="transactionDate" placeholder="Select date"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px] cursor-pointer">
+                        </div>
+
+                        <!-- Note -->
+                        <div class="w-full lg:flex-1">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Note (optional)</label>
+                            <input type="text" placeholder="Write note"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder-slate-400 h-[42px]">
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="w-full lg:w-[20%]">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Amount</label>
+                            <div class="flex">
+                                <input min="0" type="number" placeholder="0.00"
+                                    class="flex-1 bg-white border border-r-0 border-slate-200 rounded-l-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-right font-mono h-[42px]">
+                                <select
+                                    class="bg-white border border-l-0 border-slate-200 rounded-r-lg px-2 py-2 text-sm text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px]">
+                                    <option>USD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Actions -->
+                    <div class="flex justify-end gap-4">
+                        <div class="w-full lg:w-[20%] relative">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Recurrence (optional)</label>
+                            <button id="btnRecurrenceSelect"
+                                class="w-full text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-lg p-2 flex items-center gap-2 group h-[42px]">
+                                <span id="recurrenceSelectedText"
+                                    class="text-slate-600 text-sm font-medium truncate flex-1">Never</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400"
+                                    viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+
+                            <!-- Recurrence Dropdown -->
+                            <div id="recurrenceDropdown"
+                                class="absolute top-full left-0 w-full bg-white rounded-xl shadow-xl border border-slate-100 mt-2 z-20 hidden">
+                                <div class="p-2 space-y-1">
+                                    <button data-recurrence="Never"
+                                        class="recurrence-option w-full text-left px-3 py-2 text-sm font-medium rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition-colors text-slate-600">
+                                        Never
+                                    </button>
+                                    <button data-recurrence="Every Min"
+                                        class="recurrence-option w-full text-left px-3 py-2 text-sm font-medium rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition-colors text-slate-600">
+                                        Every Min
+                                    </button>
+                                    <button data-recurrence="Every Day"
+                                        class="recurrence-option w-full text-left px-3 py-2 text-sm font-medium rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition-colors text-slate-600">
+                                        Every Day
+                                    </button>
+                                    <button data-recurrence="Every Week"
+                                        class="recurrence-option w-full text-left px-3 py-2 text-sm font-medium rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition-colors text-slate-600">
+                                        Every Week
+                                    </button>
+                                    <button data-recurrence="Every Month"
+                                        class="recurrence-option w-full text-left px-3 py-2 text-sm font-medium rounded-lg hover:bg-emerald-50 hover:text-emerald-600 transition-colors text-slate-600">
+                                        Every Month
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button id="btnAddTransaction"
+                            class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-6 py-2 rounded-lg font-medium transition-colors h-[42px] whitespace-nowrap self-end">
+                            Add transaction
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Transaction Modal -->
+    <div id="editTransactionModal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-slate-900/20 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Content -->
+        <div class="absolute left-0 right-0 top-[88px] px-6 max-w-[1400px] mx-auto">
+            <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-5 animate-slideDown relative">
+                <!-- Close X Button -->
+                <button id="btnCloseEditModalX"
+                    class="absolute -top-3 -right-3 bg-slate-400 hover:bg-slate-500 text-white rounded-full p-1 shadow-md transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
+
+                <div class="flex flex-col gap-5">
+                    <!-- Row 1: Inputs -->
+                    <div class="flex flex-col lg:flex-row gap-4 items-start">
+                        <!-- Category -->
+                        <div class="w-full lg:w-[22%] relative">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Category</label>
+                            <button id="btnEditCategorySelect"
+                                class="w-full text-left bg-white border border-slate-200 hover:border-emerald-500 rounded-lg p-2 flex items-center gap-2 transition-all group h-[42px]">
+                                <div
+                                    class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20"
+                                        fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <span class="text-slate-600 text-sm font-medium truncate flex-1">Select
+                                    category...</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400"
+                                    viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+
+                            <!-- Category Dropdown -->
+                            <div id="editCategoryDropdown"
+                                class="absolute top-full left-0 w-64 bg-white rounded-xl shadow-xl border border-slate-100 mt-2 z-20 hidden">
+                                <div class="p-2 border-b border-slate-100 flex gap-1">
+                                    <button id="btnEditCatTypeExpense"
+                                        class="flex-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-rose-50 text-rose-600 transition-colors">Expenses</button>
+                                    <button id="btnEditCatTypeIncome"
+                                        class="flex-1 px-3 py-1.5 text-xs font-medium rounded-lg text-slate-500 hover:bg-slate-50 transition-colors">Income</button>
+                                </div>
+                                <div id="editCategoryList" class="max-h-64 overflow-y-auto p-2 space-y-1">
+                                    <!-- Categories will be loaded here dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="w-full lg:w-[15%]">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Date</label>
+                            <input type="text" id="editTransactionDate" placeholder="Select date"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px] cursor-pointer">
+                        </div>
+
+                        <!-- Note -->
+                        <div class="w-full lg:flex-1">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Note (optional)</label>
+                            <input type="text" id="editTransactionNote" placeholder="Write note"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all placeholder-slate-400 h-[42px]">
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="w-full lg:w-[20%]">
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Amount</label>
+                            <div class="flex">
+                                <input type="number" id="editTransactionAmount" placeholder="-0.00"
+                                    class="flex-1 bg-white border border-r-0 border-slate-200 rounded-l-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all text-right font-mono h-[42px]">
+                                <select
+                                    class="bg-white border border-l-0 border-slate-200 rounded-r-lg px-2 py-2 text-sm text-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px]">
+                                    <option>USD</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Actions -->
+                    <div class="flex justify-end gap-3">
+                        <button id="btnDeleteTransaction"
+                            class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-6 py-2 rounded-lg font-medium transition-colors h-[42px] whitespace-nowrap">
+                            Delete Transaction
+                        </button>
+                        <button id="btnCancelEdit"
+                            class="bg-slate-100 hover:bg-slate-200 text-slate-600 px-6 py-2 rounded-lg font-medium transition-colors h-[42px] whitespace-nowrap">
+                            Cancel
+                        </button>
+                        <button id="btnSaveTransaction"
+                            class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg font-medium transition-colors h-[42px] whitespace-nowrap">
+                            Save Change
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-3 pointer-events-none">
+        <!-- Toasts will be dynamically inserted here -->
+    </div>
+    <div class="text-center mb-8 text-xs text-slate-400">
+        &copy; 2025 Money Saver. All rights reserved.
+    </div>
+    <script src="app.js"></script>
+    <script src="transaction.js"></script>
+</body>
+
+</html>

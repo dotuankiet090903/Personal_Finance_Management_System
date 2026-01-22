@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+.git/
+.tox/
+dist/
+build/
+app.db
+.env
+Front-end/node_modules/

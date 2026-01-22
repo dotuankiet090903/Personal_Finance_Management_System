@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Money Saver</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-600">
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 mb-2">
+        <div class="max-w-[1400px] mx-auto px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="overview.html" class="flex items-center gap-2.5 group">
+                <div
+                    class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:bg-emerald-600 transition-colors">
+                    m
+                </div>
+                <span class="text-lg font-bold text-slate-800 tracking-tight">Money Saver</span>
+            </a>
+            <!-- User Profile -->
+            <div class="flex items-center gap-4">
+                <div class="relative" id="userMenuContainer">
+                    <button id="userMenuButton"
+                        class="flex items-center gap-3 pl-4 border-l border-slate-200 transition-colors p-1">
+                        <img id="navAvatar"
+                            src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjhGQUZDIi8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjE4IiBmaWxsPSIjQ0JENUUxIi8+CjxwYXRoIGQ9Ik0yMCA4MEMyMCA2NSAzMiA1NSA1MCA1NUM2OCA1NSA4MCA2NSA4MCA4MFYxMDBIMjBWODBaIiBmaWxsPSIjQ0JENUUxIi8+Cjwvc3ZnPg=="
+                            alt="Avatar" class="w-8 h-8 rounded-full object-cover border border-slate-200">
+                        <div class="text-right hidden sm:block">
+                            <div id="navUserName" class="text-sm font-medium text-slate-700">Anonymous User</div>
+                        </div>
+                    </button>
+
+                    <!-- Dropdown Menu -->
+                    <div id="userDropdown"
+                        class="absolute left-0 top-full mt-2 w-48 bg-white rounded-xl shadow-lg border border-slate-100 py-1 hidden z-50">
+                        <a href="#" id="logoutBtn"
+                            class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-rose-600 transition-colors">
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-[1400px] mx-auto p-6">
+        <div class="flex flex-col md:flex-row gap-8 items-start">
+            <!-- Sidebar -->
+            <div class="w-full md:w-64 flex-shrink-0">
+                <div class="bg-transparent space-y-1">
+                    <!-- Add id="linkAccount" -->
+                    <a href="#" id="linkAccount"
+                        class="block px-4 py-2 text-sm font-medium text-emerald-600 bg-emerald-50 rounded-lg transition-colors">
+                        Account
+                    </a>
+                    <!-- Add id="linkCategories" -->
+                    <a href="#" id="linkCategories"
+                        class="block px-4 py-2 text-sm font-medium text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">
+                        All Categories
+                    </a>
+                    <!-- ... other links ... -->
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div
+                class="flex-1 bg-white rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] border border-slate-100 p-8">
+                <!-- Account Settings Section -->
+                <div id="accountSettingsSection">
+                    <h1 class="text-lg font-semibold text-slate-700 mb-8">Account Settings</h1>
+
+                    <!-- Profile Photo -->
+                    <div class="mb-8">
+                        <label class="block text-xs font-medium text-slate-400 mb-3">Profile photo</label>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-20 h-20 rounded-full overflow-hidden border-2 border-white shadow-md relative group">
+                                <img id="avatarPreview"
+                                    src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjhGQUZDIi8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjE4IiBmaWxsPSIjQ0JENUUxIi8+CjxwYXRoIGQ9Ik0yMCA4MEMyMCA2NSAzMiA1NSA1MCA1NUM2OCA1NSA4MCA2NSA4MCA4MFYxMDBIMjBWODBaIiBmaWxsPSIjQ0JENUUxIi8+Cjwvc3ZnPg=="
+                                    alt="Profile" class="w-full h-full object-cover">
+                            </div>
+
+                            <!-- Hidden file input -->
+                            <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/gif,image/webp"
+                                class="hidden">
+
+                            <!-- Upload Button -->
+                            <div>
+                                <div class="flex gap-4">
+                                    <button type="button" id="uploadAvatarBtn"
+                                        class="px-4 py-2 bg-emerald-50 text-emerald-600 text-sm font-medium rounded-lg hover:bg-emerald-100 transition-colors flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                        </svg>
+                                        Upload Avatar
+                                    </button>
+                                    <!-- Remove Button (shown only when avatar exists) -->
+                                    <button type="button" id="removeAvatarBtn"
+                                        class="hidden px-4 py-2 bg-rose-50 text-rose-600 text-sm font-medium rounded-lg hover:bg-rose-100 transition-colors flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                        Remove
+                                    </button>
+
+                                </div>
+                                <!-- Upload info -->
+                                <p class="text-xs text-slate-400 mt-2">
+                                    JPG, PNG, GIF or WebP. Max size 2MB.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                    <!-- Form Fields -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">First name</label>
+                            <input type="text" id="firstName"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Last name</label>
+                            <input type="text" id="lastName"
+                                class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Sex (optional)</label>
+                            <div class="relative">
+                                <!-- Custom Button -->
+                                <button type="button" id="sexPickerBtn"
+                                    class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px] flex items-center justify-between">
+                                    <span id="selectedSexText" class="text-slate-400">Select sex</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400"
+                                        viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                                <!-- Custom Dropdown -->
+                                <div id="sexDropdown"
+                                    class="hidden absolute top-full mt-2 w-full bg-white rounded-xl shadow-xl border border-slate-200 py-1 z-50">
+                                    <button type="button" data-sex=""
+                                        class="sex-option w-full px-4 py-2.5 text-left text-sm text-slate-400 hover:bg-slate-50 transition-colors flex items-center gap-2">
+                                        <span>Not specified</span>
+                                    </button>
+                                    <button type="button" data-sex="male"
+                                        class="sex-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors flex items-center gap-2">
+                                        <span>Male</span>
+                                    </button>
+                                    <button type="button" data-sex="female"
+                                        class="sex-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors flex items-center gap-2">
+                                        <span>Female</span>
+                                    </button>
+                                    <button type="button" data-sex="other"
+                                        class="sex-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors flex items-center gap-2">
+                                        <span>Other</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Date of birth
+                                (optional)</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <!-- Month Picker -->
+                                <div class="relative">
+                                    <button type="button" id="monthPickerBtn"
+                                        class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px] flex items-center justify-between">
+                                        <span id="selectedMonthText" class="text-slate-400">Month</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-slate-400"
+                                            viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </button>
+                                    <!-- Month Dropdown -->
+                                    <div id="monthDropdown"
+                                        class="hidden absolute top-full mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200 py-1 z-50 max-h-64 overflow-y-auto">
+                                        <button type="button" data-month=""
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-400 hover:bg-slate-50 transition-colors">
+                                            <span>Not set</span>
+                                        </button>
+                                        <button type="button" data-month="1"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            January
+                                        </button>
+                                        <button type="button" data-month="2"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            February
+                                        </button>
+                                        <button type="button" data-month="3"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            March
+                                        </button>
+                                        <button type="button" data-month="4"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            April
+                                        </button>
+                                        <button type="button" data-month="5"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            May
+                                        </button>
+                                        <button type="button" data-month="6"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            June
+                                        </button>
+                                        <button type="button" data-month="7"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            July
+                                        </button>
+                                        <button type="button" data-month="8"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            August
+                                        </button>
+                                        <button type="button" data-month="9"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            September
+                                        </button>
+                                        <button type="button" data-month="10"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            October
+                                        </button>
+                                        <button type="button" data-month="11"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            November
+                                        </button>
+                                        <button type="button" data-month="12"
+                                            class="month-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+                                            December
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- Day Picker -->
+                                <div class="relative">
+                                    <button type="button" id="dayPickerBtn"
+                                        class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px] flex items-center justify-between">
+                                        <span id="selectedDayText" class="text-slate-400">Day</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-slate-400"
+                                            viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </button>
+                                    <!-- Day Dropdown (populated by JavaScript) -->
+                                    <div id="dayDropdown"
+                                        class="hidden absolute top-full mt-2 w-32 bg-white rounded-xl shadow-xl border border-slate-200 py-1 z-50 max-h-64 overflow-y-auto">
+                                        <button type="button" data-day=""
+                                            class="day-option w-full px-4 py-2.5 text-left text-sm text-slate-400 hover:bg-slate-50 transition-colors">
+                                            Not set
+                                        </button>
+                                        <!-- Days 1-31 will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                <!-- Year Picker -->
+                                <div class="relative">
+                                    <button type="button" id="yearPickerBtn"
+                                        class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px] flex items-center justify-between">
+                                        <span id="selectedYearText" class="text-slate-400">Year</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-slate-400"
+                                            viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </button>
+                                    <!-- Year Dropdown (populated by JavaScript) -->
+                                    <div id="yearDropdown"
+                                        class="hidden absolute top-full mt-2 w-32 bg-white rounded-xl shadow-xl border border-slate-200 py-1 z-50 max-h-64 overflow-y-auto">
+                                        <button type="button" data-year=""
+                                            class="year-option w-full px-4 py-2.5 text-left text-sm text-slate-400 hover:bg-slate-50 transition-colors">
+                                            Not set
+                                        </button>
+                                        <!-- Years will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-xs font-medium text-slate-400 mb-1.5">E-mail address</label>
+                        <input disabled type="email" id="email"
+                            class="w-full bg-slate-100  border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-500 ">
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                        <button id="updateSettingsBtn"
+                            class="bg-slate-200 select-none text-slate-600 px-8 py-2.5 rounded-lg font-medium transition-colors">
+                            Update my settings
+                        </button>
+                        <div class="flex justify-end mt-4">
+                            <!-- Updated -->
+                            <button id="deleteAccountBtn" type="button"
+                                class="text-sm text-slate-400 hover:text-rose-500 underline decoration-slate-300 hover:decoration-rose-500 transition-all bg-transparent border-0 cursor-pointer">
+                                Delete account
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- Categories Section -->
+                <div id="categoriesSection" class="hidden">
+
+                    <!-- Create New Category -->
+                    <div class="mb-10 border-b border-slate-100 pb-10">
+                        <h2 class="text-sm font-semibold text-slate-700 mb-6">Create a new category</h2>
+                        <div class="flex flex-col md:flex-row gap-4 items-end">
+                            <!-- Icon Picker -->
+                            <div class="relative">
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Icon</label>
+                                <button type="button" id="iconPickerBtn"
+                                    class="w-[42px] h-[42px] rounded-lg border border-slate-200 flex items-center justify-center text-slate-400 hover:border-emerald-500 hover:text-emerald-500 transition-colors bg-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                                        fill="currentColor" id="selectedIconPreview">
+                                        <path fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm0-2a6 6 0 100-12 6 6 0 000 12z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+                                <!-- Icon Dropdown -->
+                                <div id="iconDropdown"
+                                    class="hidden absolute top-full mt-2 w-64 bg-white rounded-xl shadow-xl border border-slate-200 p-3 z-50 max-h-80 overflow-y-auto">
+                                    <div class="grid grid-cols-5 gap-2" id="iconGrid">
+                                        <!-- Icons will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Color Picker -->
+                            <div class="relative">
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Color</label>
+                                <button type="button" id="colorPickerBtn"
+                                    class="w-[42px] h-[42px] rounded-lg border border-slate-200 flex items-center justify-center hover:border-emerald-500 transition-colors bg-white">
+                                    <div id="selectedColorPreview" class="w-6 h-6 rounded-full"
+                                        style="background-color: #9ca3af;"></div>
+                                </button>
+                                <!-- Color Dropdown -->
+                                <div id="colorDropdown"
+                                    class="hidden absolute top-full mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200 p-3 z-50">
+                                    <div class="grid grid-cols-6 gap-2" id="colorGrid">
+                                        <!-- Colors will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Name Input -->
+                            <div class="flex-1 w-full">
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Name</label>
+                                <input type="text" id="newCategoryName" placeholder="New category name"
+                                    class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px]">
+                            </div>
+                            <!-- Type Selector -->
+                            <div class="w-full md:w-32 relative">
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Type</label>
+                                <button type="button" id="typePickerBtn"
+                                    class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all h-[42px] flex items-center justify-between">
+                                    <span id="selectedTypeText">Expense</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400"
+                                        viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </button>
+
+                                <!-- Type Dropdown -->
+                                <div id="typeDropdown"
+                                    class="hidden absolute top-full mt-2 w-full bg-white rounded-xl shadow-xl border border-slate-200 py-1 z-50">
+                                    <button type="button" data-type="expense"
+                                        class="type-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-rose-500"
+                                            viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M5 10a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <span>Expense</span>
+                                    </button>
+                                    <button type="button" data-type="income"
+                                        class="type-option w-full px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors flex items-center gap-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-emerald-500"
+                                            viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <span>Income</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Create Button -->
+                            <div class="flex-1">
+                                <button id="createCategoryBtn" disabled
+                                    class="px-4 py-2 bg-slate-200 text-slate-400 text-sm font-medium rounded-lg h-[42px] transition-colors">
+                                    Create category
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Manage Categories -->
+                    <div>
+                        <!-- Income Categories -->
+                        <div class="mb-8">
+                            <h3 class="text-sm font-medium text-slate-500 mb-4">Income categories</h3>
+                            <div class="space-y-1" id="incomeCategoriesList">
+                                <!-- Categories will be loaded here dynamically -->
+                            </div>
+                        </div>
+                        <!-- Expense Categories -->
+                        <div>
+                            <h3 class="text-sm font-medium text-slate-500 mb-4">Expense categories</h3>
+                            <div class="space-y-1" id="expenseCategoriesList">
+                                <!-- Categories will be loaded here dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Category Modal -->
+        <div id="deleteCategoryModal" class="fixed inset-0 z-50 hidden">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"></div>
+            <!-- Modal Content -->
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md px-4">
+                <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-6 animate-slideDown">
+                    <!-- Icon -->
+                    <div class="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-rose-600" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <!-- Title -->
+                    <h3 class="text-lg font-semibold text-slate-800 text-center mb-2">Delete Category</h3>
+                    <!-- Message -->
+                    <p class="text-sm text-slate-600 text-center mb-6">
+                        Are you sure you want to delete "<span id="deleteCategoryName" class="font-semibold"></span>"?
+                        <span id="deleteCategoryWarning" class="block mt-2 text-rose-600"></span>
+                    </p>
+                    <!-- Actions -->
+                    <div class="flex gap-3">
+                        <button id="cancelDeleteBtn"
+                            class="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium transition-colors">
+                            Cancel
+                        </button>
+                        <button id="confirmDeleteBtn"
+                            class="flex-1 px-4 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-lg font-medium transition-colors">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Delete Account Modal -->
+        <div id="deleteAccountModal" class="fixed inset-0 z-50 hidden">
+            <!-- Backdrop -->
+            <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"></div>
+
+            <!-- Modal Content -->
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md px-4">
+                <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-6 animate-slideDown">
+                    <!-- Icon -->
+                    <div class="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center mx-auto mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-rose-600" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+
+                    <!-- Title -->
+                    <h3 class="text-lg font-semibold text-slate-800 text-center mb-2">Delete Account</h3>
+
+                    <!-- Warning Message -->
+                    <div class="bg-rose-50 border border-rose-200 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-rose-800 font-medium mb-1">⚠️ This action cannot be undone!</p>
+                        <p class="text-xs text-rose-700">
+                            Deleting your account will permanently remove:
+                        </p>
+                        <ul class="text-xs text-rose-700 list-disc list-inside mt-2 space-y-1">
+                            <li>All your transactions</li>
+                            <li>All your categories</li>
+                            <li>Your profile information</li>
+                            <li>All associated data</li>
+                        </ul>
+                    </div>
+
+                    <!-- Confirmation Input -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-medium text-slate-700 mb-2">
+                            Type <span class="font-bold text-rose-600">DELETE</span> to confirm:
+                        </label>
+                        <input type="text" id="deleteAccountConfirmInput"
+                            class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700 focus:outline-none focus:border-rose-500 focus:ring-1 focus:ring-rose-500 transition-all"
+                            placeholder="Type DELETE here">
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex gap-3">
+                        <button id="cancelDeleteAccountBtn"
+                            class="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium transition-colors">
+                            Cancel
+                        </button>
+                        <button id="confirmDeleteAccountBtn" disabled
+                            class="flex-1 px-4 py-2.5 bg-slate-300 text-slate-500 rounded-lg font-medium cursor-not-allowed transition-colors">
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-3 pointer-events-none">
+        <!-- Toasts will be dynamically inserted here -->
+    </div>
+    <div class="text-center mb-8 text-xs text-slate-400">
+        &copy; 2025 Money Saver. All rights reserved.
+    </div>
+    <script src="app.js"></script>
+    <script src="settings.js"></script>
+</body>
+
+</html>
