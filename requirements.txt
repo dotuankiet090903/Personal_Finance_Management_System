@@ -12,3 +12,4 @@ pytesseract
 ollama
 apscheduler
 requests
+pip install bcrypt==3.2.2
